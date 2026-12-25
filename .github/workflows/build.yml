@@ -1,0 +1,15 @@
+name: APK
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.9' }
+      - run: unzip -o COMBO_XRC_IA.zip && gradle assembleRelease
+      - run: cp app/build/outputs/apk/release/app-release.apk COMBO_XRC_IA_v1.0.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: COMBO_XRC_IA_v1.0, path: COMBO_XRC_IA_v1.0.apk }
